@@ -141,13 +141,13 @@ def validar_questoes(lista, paginas):
             falha = "exige 4 alternativas em texto"
         elif len({normalizar(a) for a in q["alternativas"]}) != 4:
             falha = "alternativas repetidas"
-        elif not isinstance(q.get("correta"), int) or q["correta"] not in (0, 1, 2, 3):
+        elif type(q.get("correta")) is not int or q["correta"] not in (0, 1, 2, 3):
             falha = "índice da resposta inválido"
         elif not isinstance(q.get("explicacao"), str) or not q["explicacao"].strip():
             falha = "explicação ausente"
         elif not isinstance(q.get("assunto"), str) or not q["assunto"].strip():
             falha = "assunto ausente"
-        elif q.get("pagina") not in textos:
+        elif type(q.get("pagina")) is not int or q["pagina"] not in textos:
             falha = "página/seção inexistente"
         elif (
             not isinstance(q.get("evidencia"), str)

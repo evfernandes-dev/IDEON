@@ -15,6 +15,19 @@ os.environ["DATABASE_URL"] = os.path.join(tempfile.gettempdir(), "ideon_test.db"
 
 from app import create_app
 from db import init_db
+from ia import MATERIAL_DEMO, QUESTOES_DEMO, validar_questoes
+
+
+class TestValidacaoIA(unittest.TestCase):
+    def test_dados_invalidos_nao_descartam_questao_valida(self):
+        questao = QUESTOES_DEMO[0]
+        for campos in ({"pagina": []}, {"pagina": True}, {"correta": False}):
+            with self.subTest(campos=campos):
+                lote = [{**questao, **campos}, questao]
+                validas, erros = validar_questoes(lote, MATERIAL_DEMO["paginas"])
+                self.assertEqual(validas, [questao])
+                self.assertEqual(len(erros), 1)
+                self.assertTrue(erros[0].startswith("Questão 1:"))
 
 
 def nova_questao(db, atv, i, assunto="Ass"):
