@@ -147,7 +147,7 @@ def validar_questoes(lista, paginas):
             falha = "explicação ausente"
         elif not isinstance(q.get("assunto"), str) or not q["assunto"].strip():
             falha = "assunto ausente"
-        elif q.get("pagina") not in textos:
+        elif type(q.get("pagina")) is not int or q["pagina"] not in textos:
             falha = "página/seção inexistente"
         elif (
             not isinstance(q.get("evidencia"), str)
